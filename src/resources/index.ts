@@ -3,8 +3,11 @@ export {
   person,
   social,
   newsletter,
+  newsletterI18n,
   home,
+  homeI18n,
   about,
+  aboutI18n,
   blog,
   work,
   gallery,
@@ -23,4 +26,4 @@ export {
   socialSharing,
   effects,
   dataStyle,
-} from "./once-ui.config";
+} from "./site.config";

@@ -19,6 +19,11 @@ interface ProjectCardProps {
   description: string;
   avatars: { src: string }[];
   link: string;
+  linkLabel?: string;
+  githubLink?: string;
+  githubLabel?: string;
+  caseStudyLabel?: string;
+  showCaseStudy?: boolean;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -29,6 +34,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   description,
   avatars,
   link,
+  linkLabel = "View project",
+  githubLink,
+  githubLabel = "GitHub",
+  caseStudyLabel = "Read case study",
+  showCaseStudy = true,
 }) => {
   return (
     <Column fillWidth gap="m">
@@ -63,13 +73,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               </Text>
             )}
             <Flex gap="24" wrap>
-              {content?.trim() && (
+              {showCaseStudy && content?.trim() && (
                 <SmartLink
                   suffixIcon="arrowRight"
                   style={{ margin: "0", width: "fit-content" }}
                   href={href}
                 >
-                  <Text variant="body-default-s">Read case study</Text>
+                  <Text variant="body-default-s">{caseStudyLabel}</Text>
                 </SmartLink>
               )}
               {link && (
@@ -78,7 +88,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={link}
                 >
-                  <Text variant="body-default-s">View project</Text>
+                  <Text variant="body-default-s">{linkLabel}</Text>
+                </SmartLink>
+              )}
+              {githubLink && (
+                <SmartLink
+                  suffixIcon="arrowUpRightFromSquare"
+                  style={{ margin: "0", width: "fit-content" }}
+                  href={githubLink}
+                >
+                  <Text variant="body-default-s">{githubLabel}</Text>
                 </SmartLink>
               )}
             </Flex>

@@ -5,9 +5,26 @@ import { useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, about, blog, work, gallery } from "@/resources";
+import { routes, display, person, blog, work, gallery } from "@/resources";
+import { useLanguage } from "./LanguageProvider";
+import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
+
+const navLabels = {
+  vi: {
+    about: "Giới thiệu",
+    work: "Dự án",
+    blog: blog.label,
+    gallery: "Thư viện",
+  },
+  en: {
+    about: "About",
+    work: work.label,
+    blog: blog.label,
+    gallery: gallery.label,
+  },
+};
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -44,6 +61,8 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const { language } = useLanguage();
+  const labels = navLabels[language];
 
   return (
     <>
@@ -96,7 +115,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="person"
                       href="/about"
-                      label={about.label}
+                      label={labels.about}
                       selected={pathname === "/about"}
                     />
                   </Row>
@@ -115,7 +134,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="grid"
                       href="/work"
-                      label={work.label}
+                      label={labels.work}
                       selected={pathname.startsWith("/work")}
                     />
                   </Row>
@@ -134,7 +153,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="book"
                       href="/blog"
-                      label={blog.label}
+                      label={labels.blog}
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>
@@ -153,7 +172,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="gallery"
                       href="/gallery"
-                      label={gallery.label}
+                      label={labels.gallery}
                       selected={pathname.startsWith("/gallery")}
                     />
                   </Row>
@@ -181,8 +200,11 @@ export const Header = () => {
             horizontal="end"
             vertical="center"
             textVariant="body-default-s"
-            gap="20"
+            gap="12"
           >
+            <Flex s={{ hide: true }}>
+              <LanguageToggle />
+            </Flex>
             <Flex s={{ hide: true }}>
               {display.time && <TimeDisplay timeZone={person.location} />}
             </Flex>

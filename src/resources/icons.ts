@@ -11,6 +11,8 @@ import {
   HiOutlineEyeSlash,
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
+  HiOutlineMapPin,
+  HiOutlinePhone,
   HiOutlineRocketLaunch,
 } from "react-icons/hi2";
 
@@ -23,19 +25,31 @@ import {
 } from "react-icons/pi";
 
 import {
+  SiAndroid,
+  SiDart,
   SiJavascript,
+  SiFlutter,
   SiNextdotjs,
   SiFigma,
+  SiOpenjdk,
+  SiPostgresql,
+  SiReact,
+  SiSpringboot,
   SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
 } from "react-icons/si";
 
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
+import { FaDiscord, FaGithub, FaLinkedin, FaX, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
 
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
   arrowRight: HiArrowRight,
   email: HiEnvelope,
   globe: HiOutlineGlobeAsiaAustralia,
+  mapPin: HiOutlineMapPin,
+  phone: HiOutlinePhone,
   person: PiUserCircleDuotone,
   grid: PiGridFourDuotone,
   book: PiBookBookmarkDuotone,
@@ -50,20 +64,28 @@ export const iconLibrary: Record<string, IconType> = {
   linkedin: FaLinkedin,
   x: FaX,
   twitter: FaXTwitter,
-  threads: FaThreads,
   arrowUpRightFromSquare: HiArrowTopRightOnSquare,
   document: HiOutlineDocument,
   rocket: HiOutlineRocketLaunch,
+  android: SiAndroid,
+  dart: SiDart,
+  flutter: SiFlutter,
   javascript: SiJavascript,
+  java: SiOpenjdk,
   nextjs: SiNextdotjs,
+  postgresql: SiPostgresql,
+  react: SiReact,
+  springboot: SiSpringboot,
   supabase: SiSupabase,
+  tailwind: SiTailwindcss,
+  typescript: SiTypescript,
+  vite: SiVite,
   figma: SiFigma,
   facebook: FaFacebook,
   pinterest: FaPinterest,
   whatsapp: FaWhatsapp,
   reddit: FaReddit,
   telegram: FaTelegram,
-  instagram: FaInstagram,
 };
 
 export type IconLibrary = typeof iconLibrary;

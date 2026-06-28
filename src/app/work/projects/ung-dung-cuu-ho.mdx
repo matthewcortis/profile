@@ -1,0 +1,91 @@
+---
+title: "Ứng dụng cứu hộ"
+titleEn: "Emergency Rescue App"
+publishedAt: "2024-04-08"
+summary: "Phát triển hệ thống cứu trợ thiên tai gồm ứng dụng mobile cho người dân/tình nguyện viên và trang quản trị cho admin. Ứng dụng hỗ trợ gửi phiếu yêu cầu cứu trợ, quản lý vật phẩm, người dùng, đội tình nguyện, phân công cứu hộ, cập nhật trạng thái và nhắn tin realtime giữa các bên. Công nghệ sử dụng: Java, Spring Boot, Spring Security, JWT, WebSocket/STOMP, JPA/Hibernate, PostgreSQL, React, TypeScript, Vite, Tailwind CSS, Android Java, Retrofit, OkHttp, TrackAsia Maps và Cloudinary/MinIO cho lưu trữ tệp."
+summaryEn: "Development of a disaster rescue and relief management system with a mobile app for citizens/volunteers and an admin dashboard for coordinators. The platform supports rescue ticket creation, supply management, users, volunteer teams, dispatching, status updates, and real-time messaging across Java Spring Boot, React, TypeScript, Android Java, PostgreSQL, TrackAsia Maps, and Cloudinary/MinIO-ready file storage."
+images:
+  - "/images/projects/project-02/cuuho1.png"
+  - "/images/projects/project-02/cuuho2.png"
+  - "/images/projects/project-02/cuuho3.png"
+  - "/images/projects/project-02/cuuho4.png"
+team:
+  - name: "Hoàng Tùng Dương"
+    nameEn: "Hoang Tung Duong"
+    role: "Software Engineer"
+    avatar: "/images/avatar.png"
+githubLink: "https://github.com/matthewcortis/cuu-ho-system"
+githubLabel: "GitHub"
+---
+
+<!-- lang:vi -->
+
+## Tổng quan
+
+Phát triển hệ thống quản lý cứu hộ và cứu trợ khẩn cấp đa nền tảng mang tên Cứu hộ, được xây dựng để kết nối người dân, quản trị viên và các đội tình nguyện trong những tình huống cần phản ứng nhanh. Hệ thống bao gồm ứng dụng Android cho người dân và trưởng nhóm tình nguyện, dashboard React cho admin điều phối, và backend Spring Boot quản lý phiếu cứu hộ, người dùng, đội nhóm, vật phẩm, vị trí, tệp media và giao tiếp realtime.
+
+## Tính năng chính
+
+- **Gửi yêu cầu cứu hộ**: Người dùng có thể tạo phiếu yêu cầu từ ứng dụng mobile bằng cách chọn loại sự cố, nhập vị trí, mô tả tình huống, chọn vật phẩm cần hỗ trợ và đính kèm hình ảnh, video hoặc âm thanh làm bằng chứng. Ứng dụng cũng hỗ trợ gửi yêu cầu ở chế độ khách khi người dùng chưa đăng nhập.
+- **Quản lý phiếu cứu hộ**: Admin có thể xem các phiếu cứu hộ mới, kiểm tra thông tin người yêu cầu, vị trí, tệp đính kèm, vật phẩm cần hỗ trợ và trạng thái xử lý. Mỗi phiếu đi qua vòng đời rõ ràng: chờ điều phối, đã nhận, đang di chuyển, đang xử lý, hoàn thành hoặc đã hủy.
+- **Điều phối đội cứu hộ**: Dashboard admin cho phép điều phối viên phân công phiếu cứu hộ cho các đội tình nguyện. Danh sách đội có thể lọc theo địa chỉ/vị trí để hỗ trợ quyết định điều phối nhanh và phù hợp hơn.
+- **Quản lý tình nguyện viên và đội nhóm**: Người dân có thể đăng ký làm tình nguyện viên. Admin duyệt hồ sơ, phân tình nguyện viên vào đội, tạo đội cứu hộ và chỉ định trưởng nhóm. Trưởng nhóm nhận nhiệm vụ được giao và có thể chấp nhận, từ chối hoặc cập nhật trạng thái từ ứng dụng mobile.
+- **Theo dõi trên bản đồ**: Trang quản trị tích hợp TrackAsia map để hiển thị vị trí các phiếu cứu hộ bằng marker trạng thái trực quan, giúp điều phối viên theo dõi các ca đang hoạt động theo khu vực.
+- **Bảng tin cộng đồng**: Hệ thống có bảng tin/bài viết công khai để chia sẻ thông tin liên quan đến cứu hộ. Người dùng đã đăng nhập có thể tạo bài viết kèm media, còn admin có thể quản lý nội dung đã xuất bản.
+- **Nhắn tin realtime**: Phiếu cứu hộ hỗ trợ trao đổi tin nhắn kèm trạng thái chưa đọc/đã xem và WebSocket/STOMP cho cập nhật thời gian thực, giúp người dân, admin và đội cứu hộ liên lạc nhanh hơn.
+- **Cấu hình vật phẩm và loại sự cố**: Admin có thể quản lý loại sự cố, vật phẩm hỗ trợ, nhóm vật phẩm, đơn vị tính, hình ảnh vật phẩm và trạng thái bật/tắt. Nhờ đó luồng báo cáo có thể cấu hình theo nhiều kịch bản khẩn cấp khác nhau.
+- **Xác thực và phân quyền**: Backend sử dụng JWT với phân quyền theo vai trò ADMIN, NGUOI_DAN và TRUONG_NHOM_TNV, đồng thời vẫn cho phép các hành động công khai như tạo phiếu cứu hộ và xem bảng tin cộng đồng.
+
+## Công nghệ sử dụng
+
+- **Backend**: Java 17, Spring Boot, Spring Security, JWT OAuth2 Resource Server, Spring WebSocket/STOMP, Spring Data JPA/JDBC, PostgreSQL, H2, MapStruct, Lombok, SpringDoc OpenAPI, Cloudinary/MinIO-ready file storage, Maven, Docker.
+- **Admin Web**: React 19, TypeScript, Vite, React Router, Tailwind CSS, Headless UI, ApexCharts, FullCalendar, TrackAsia GL, cấu trúc dashboard dựa trên TailAdmin.
+- **Mobile App**: Native Android, Java, Gradle Kotlin DSL, AppCompat, Material Components, RecyclerView, Retrofit, OkHttp, Gson, TrackAsia Android SDK, location services, multipart media upload.
+
+## Thách thức và bài học
+
+Một thách thức quan trọng là thiết kế quy trình cứu hộ vừa hỗ trợ báo cáo khẩn cấp từ cộng đồng, vừa đảm bảo điều phối nội bộ có kiểm soát. Giải pháp là tách quyền theo vai trò nhưng vẫn giữ các hành động quan trọng, như tạo phiếu cứu hộ, có thể truy cập ở chế độ khách.
+
+Thách thức tiếp theo là đồng bộ dữ liệu giữa mobile app, admin web và backend API. Phiếu cứu hộ liên kết với nhiều thực thể như hồ sơ người dùng, vị trí, loại sự cố, vật phẩm, tệp đính kèm, đội được phân công, tin nhắn và lịch sử trạng thái, nên dự án cần thiết kế DTO, validation và format response nhất quán.
+
+Giao tiếp realtime và theo dõi trạng thái cũng cần được lên kế hoạch kỹ. WebSocket/STOMP được dùng cho tin nhắn trong phiếu và cập nhật trực tiếp, đồng thời các trạng thái phiếu được chuẩn hóa để admin và trưởng nhóm tình nguyện làm việc trên cùng một luồng vận hành.
+
+## Kết quả
+
+Dự án tạo ra một nền tảng hỗ trợ cứu hộ end-to-end có tính thực tiễn. Người dân có thể nhanh chóng báo cáo tình huống khẩn cấp, admin có thể điều phối yêu cầu từ dashboard tập trung, và trưởng nhóm tình nguyện có thể quản lý nhiệm vụ được giao từ ứng dụng mobile. Hệ thống giúp cải thiện phối hợp phản ứng, giảm khoảng trống giao tiếp thủ công và tạo nền tảng có thể mở rộng để quản lý hoạt động cứu hộ, tình nguyện viên, vật phẩm, vị trí và cập nhật cộng đồng.
+
+<!-- lang:en -->
+
+## Overview
+
+Development of a multi-platform emergency rescue and relief management system named Cứu hộ, built to connect citizens, administrators, and volunteer rescue teams in urgent situations. The system includes an Android mobile app for citizens and team leaders, a React admin dashboard for coordination, and a Spring Boot backend that manages rescue tickets, users, teams, supplies, locations, media files, and real-time communication.
+
+## Key Features
+
+- **Emergency Reporting**: Users can create rescue requests from the mobile app by selecting incident type, entering location, describing the situation, choosing needed supplies, and attaching images, videos, or audio evidence. The app also supports guest reports for users who have not logged in.
+- **Rescue Ticket Management**: Admins can view incoming rescue tickets, inspect requester information, location, media attachments, requested supplies, and ticket status. Tickets follow a clear lifecycle: waiting for dispatch, accepted, on the way, processing, completed, or cancelled.
+- **Team Dispatching**: The admin dashboard allows coordinators to assign rescue tickets to volunteer teams. Teams can be filtered by address/location to support faster and more relevant dispatch decisions.
+- **Volunteer and Team Management**: Citizens can register as volunteers. Admins review and approve volunteer applications, assign volunteers to teams, create rescue teams, and appoint team leaders. Team leaders receive assigned missions and can accept, reject, or update task status from the mobile app.
+- **Map-Based Monitoring**: The admin web uses TrackAsia map integration to display rescue ticket locations with visual status markers, helping coordinators monitor active cases geographically.
+- **Community Bulletin**: The system includes a public bulletin/news feed where rescue-related posts can be shared. Logged-in users can create posts with uploaded media, while admins can manage published content.
+- **Real-Time Messaging**: Rescue tickets support message exchange with unread/seen tracking and WebSocket/STOMP support for real-time updates, enabling faster communication between users, admins, and rescue teams.
+- **Inventory and Incident Configuration**: Admins can manage incident types, supply items, item groups, units, item images, and active/inactive states. This makes the reporting flow configurable based on different emergency scenarios.
+- **Authentication and Authorization**: The backend uses JWT-based authentication with role-based access control for ADMIN, NGUOI_DAN, and TRUONG_NHOM_TNV, while still allowing public actions such as creating rescue tickets and viewing public bulletins.
+
+## Technologies Used
+
+- **Backend**: Java 17, Spring Boot, Spring Security, JWT OAuth2 Resource Server, Spring WebSocket/STOMP, Spring Data JPA/JDBC, PostgreSQL, H2, MapStruct, Lombok, SpringDoc OpenAPI, Cloudinary/MinIO-ready file storage, Maven, Docker.
+- **Admin Web**: React 19, TypeScript, Vite, React Router, Tailwind CSS, Headless UI, ApexCharts, FullCalendar, TrackAsia GL, TailAdmin-based dashboard structure.
+- **Mobile App**: Native Android, Java, Gradle Kotlin DSL, AppCompat, Material Components, RecyclerView, Retrofit, OkHttp, Gson, TrackAsia Android SDK, location services, multipart media upload.
+
+## Challenges and Learnings
+
+A key challenge was designing a rescue workflow that supports both urgent public reporting and controlled internal coordination. The solution was to separate permissions by role while keeping critical actions, such as creating rescue tickets, accessible to guests.
+
+Another challenge was synchronizing data across mobile, admin web, and backend APIs. Rescue tickets include many related entities such as user profile, location, incident type, supplies, files, team assignment, messages, and status history, so the project required careful DTO design, validation, and consistent response formats.
+
+Real-time communication and status tracking also required additional planning. WebSocket/STOMP was introduced for ticket messages and live updates, while ticket states were standardized so admins and team leaders could work from the same operational flow.
+
+## Outcome
+
+The project delivers a practical end-to-end rescue support platform. Citizens can quickly report emergencies, admins can coordinate requests from a centralized dashboard, and volunteer team leaders can manage assigned missions from the mobile app. The system improves response coordination, reduces manual communication gaps, and creates a scalable foundation for managing rescue operations, volunteers, supplies, locations, and community updates.

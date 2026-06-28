@@ -1,5 +1,5 @@
-import { IconName } from "@/resources/icons";
-import { zones } from "tzdata";
+import type { IconName } from "@/resources/icons";
+import type { zones } from "tzdata";
 
 /**
  * IANA time zone string (e.g., 'Asia/Calcutta', 'Europe/Vienna').
@@ -25,6 +25,10 @@ export type Person = {
   email: string;
   /** IANA time zone location */
   location: IANATimeZone;
+  /** Physical address */
+  address?: string;
+  /** Contact phone number */
+  phone?: string;
   /** Languages spoken */
   languages?: string[];
 };
@@ -36,10 +40,17 @@ export type Person = {
 export type Newsletter = {
   /** Whether to display the newsletter section */
   display: boolean;
+  /** Small label above the title */
+  eyebrow?: string;
   /** Title of the newsletter   */
   title: React.ReactNode;
   /** Description of the newsletter */
   description: React.ReactNode;
+  /** Skill groups displayed in the technical proficiency block */
+  skillGroups?: Array<{
+    title: string;
+    skills: string[];
+  }>;
 };
 
 /**
@@ -102,6 +113,10 @@ export interface Home extends BasePageConfig {
   /** The sub text which appears below the headline */
   subline: React.ReactNode;
 }
+
+export type HomeI18n = Record<AboutLanguage, Home>;
+
+export type NewsletterI18n = Record<AboutLanguage, Newsletter>;
 
 /**
  * About page configuration.
@@ -210,6 +225,10 @@ export interface About extends BasePageConfig {
     }>;
   };
 }
+
+export type AboutLanguage = "vi" | "en";
+
+export type AboutI18n = Record<AboutLanguage, About>;
 
 /**
  * Blog page configuration.

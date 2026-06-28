@@ -1,14 +1,27 @@
+import { ProjectCard } from "@/components";
+import { getServerLanguage } from "@/utils/serverLanguage";
 import { getPosts } from "@/utils/utils";
 import { Column } from "@once-ui-system/core";
-import { ProjectCard } from "@/components";
+
+const projectLabels = {
+  vi: {
+    caseStudy: "Đọc chi tiết",
+  },
+  en: {
+    caseStudy: "Read case study",
+  },
+};
 
 interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
+  showCaseStudy?: boolean;
 }
 
-export function Projects({ range, exclude }: ProjectsProps) {
-  let allProjects = getPosts(["src", "app", "work", "projects"]);
+export async function Projects({ range, exclude, showCaseStudy = true }: ProjectsProps) {
+  const language = await getServerLanguage();
+  const labels = projectLabels[language];
+  let allProjects = getPosts(["src", "app", "work", "projects"], language);
 
   // Exclude by slug (exact match)
   if (exclude && exclude.length > 0) {
@@ -36,6 +49,11 @@ export function Projects({ range, exclude }: ProjectsProps) {
           content={post.content}
           avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
           link={post.metadata.link || ""}
+          linkLabel={post.metadata.linkLabel || undefined}
+          githubLink={post.metadata.githubLink || ""}
+          githubLabel={post.metadata.githubLabel || undefined}
+          caseStudyLabel={labels.caseStudy}
+          showCaseStudy={showCaseStudy}
         />
       ))}
     </Column>

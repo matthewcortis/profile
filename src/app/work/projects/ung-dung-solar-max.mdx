@@ -1,0 +1,92 @@
+---
+title: "Ứng dụng Solar Max"
+titleEn: "Solar Max App"
+publishedAt: "2024-04-08"
+summary: "Phát triển Solar Max, ứng dụng Flutter đa nền tảng để quản lý sản phẩm điện mặt trời, combo giải pháp, hợp đồng bảo hành, khách hàng và quy trình tạo báo giá cho Admin, Sale, Agent và Customer."
+summaryEn: "Developed Solar Max, a cross-platform Flutter application for managing solar products, combo packages, warranty contracts, customers, and quotation workflows for Admin, Sale, Agent, and Customer users."
+images:
+  - "/images/projects/project-02/solarmax1.png"
+  - "/images/projects/project-02/solarmax2.png"
+  - "/images/projects/project-02/solarmax3.png"
+  - "/images/projects/project-02/solarmax4.png"
+team:
+  - name: "Hoàng Tùng Dương"
+    nameEn: "Hoang Tung Duong"
+    role: "Software Engineer"
+    avatar: "/images/avatar.png"
+link: "https://apps.apple.com/vn/app/solar-max/id6756183286"
+linkLabel: "Liên kết ứng dụng đã có mặt tại Appstore"
+linkLabelEn: "Available on the App Store"
+githubLink: "https://github.com/matthewcortis/solar"
+githubLabel: "GitHub"
+---
+
+<!-- lang:vi -->
+
+## Tổng quan
+
+Phát triển Solar Max, một ứng dụng Flutter đa nền tảng phục vụ quản lý sản phẩm điện mặt trời, combo giải pháp, hợp đồng bảo hành, khách hàng và quy trình tạo báo giá. Ứng dụng được thiết kế cho nhiều nhóm người dùng như Admin, Sale, Agent, Customer và Guest, giúp mỗi vai trò truy cập đúng chức năng cần thiết trong hệ sinh thái kinh doanh điện mặt trời.
+
+## Tính năng chính
+
+- **Xác thực tài khoản**: Hỗ trợ đăng nhập, đăng ký, xác minh OTP, quên mật khẩu, đặt lại mật khẩu và lưu phiên đăng nhập cục bộ để người dùng quay lại ứng dụng thuận tiện hơn.
+- **Phân quyền theo vai trò**: Xây dựng trải nghiệm riêng cho Admin, Sale, Agent, Customer và Guest, đảm bảo mỗi nhóm người dùng chỉ truy cập các dữ liệu và thao tác phù hợp.
+- **Danh mục sản phẩm**: Hiển thị các nhóm sản phẩm điện mặt trời như tấm pin, inverter, pin lưu trữ, phụ kiện và combo giải pháp để người dùng dễ dàng tham khảo.
+- **Quy trình tạo báo giá**: Xây dựng luồng tạo báo giá nhiều bước, bao gồm chọn combo, tùy chỉnh thiết bị, thay đổi số lượng, tính toán giá và xác nhận báo giá.
+- **Bảo hành và hợp đồng**: Cho phép người dùng xem hợp đồng cá nhân, hợp đồng giới thiệu và thông tin bảo hành liên quan đến hệ thống điện mặt trời.
+- **Theo dõi khách hàng**: Hiển thị danh sách khách hàng được giới thiệu và tính toán hoa hồng dự kiến, hỗ trợ Agent/Sale theo dõi hiệu quả kinh doanh.
+- **Tin tức và media**: Tích hợp bài viết, FAQ, nội dung HTML, video YouTube và tài liệu hướng dẫn để hỗ trợ khách hàng tìm hiểu sản phẩm.
+- **Quản lý hồ sơ**: Cho phép cập nhật thông tin cá nhân, thông tin ngân hàng, mật khẩu, liên kết hỗ trợ và các thiết lập tài khoản.
+- **Xử lý mạng và lỗi API**: Bổ sung phát hiện offline, xử lý timeout và hiển thị thông báo lỗi thân thiện khi API gặp sự cố.
+
+## Công nghệ sử dụng
+
+- **Mobile App**: Flutter, Dart, Provider.
+- **Data & Storage**: REST API, SharedPreferences.
+- **UI & Responsive**: flutter_screenutil, flutter_svg, shimmer_animation.
+- **Connectivity & Integrations**: connectivity_plus, youtube_player_flutter, Chewie, flutter_html, url_launcher.
+
+## Thách thức và bài học
+
+Thách thức chính là hỗ trợ nhiều vai trò người dùng trong cùng một ứng dụng nhưng vẫn giữ trải nghiệm đơn giản, rõ ràng và an toàn. Dự án cần tổ chức phân quyền, điều hướng, trạng thái đăng nhập và hiển thị dữ liệu theo từng vai trò để tránh người dùng thao tác nhầm hoặc truy cập sai phạm vi.
+
+Một thách thức quan trọng khác là xây dựng quy trình báo giá dễ hiểu nhưng đủ linh hoạt. Luồng báo giá phải xử lý chọn combo, thay đổi thiết bị, cập nhật số lượng, tính lại giá theo thời gian thực và xác nhận báo giá mà không làm người dùng bị rối trong quá trình nhập liệu.
+
+## Kết quả
+
+Solar Max giúp đội ngũ Sale/Admin tạo báo giá điện mặt trời nhanh hơn, hỗ trợ khách hàng và đại lý theo dõi hợp đồng, bảo hành, khách hàng giới thiệu và thông tin sản phẩm trong một trải nghiệm mobile tập trung. Ứng dụng cũng tạo nền tảng để mở rộng thêm các nghiệp vụ kinh doanh, chăm sóc khách hàng và quản lý hệ thống điện mặt trời trong tương lai.
+
+<!-- lang:en -->
+
+## Overview
+
+Developed Solar Max, a cross-platform Flutter application for managing solar products, combo packages, warranty contracts, customers, and quotation workflows. The app supports Admin, Sale, Agent, Customer, and Guest users, allowing each role to access the right tools and data within the solar business ecosystem.
+
+## Key Features
+
+- **Authentication**: Login, registration, OTP verification, forgot password, password reset, and local session storage for a smoother returning-user experience.
+- **Role-Based Access**: Dedicated permissions and app flows for Admin, Sale, Agent, Customer, and Guest users.
+- **Product Catalog**: Browse solar panels, inverters, batteries, accessories, and combo packages.
+- **Quotation Workflow**: Multi-step quote creation with combo selection, equipment customization, quantity updates, price calculation, and quote confirmation.
+- **Warranty & Contracts**: View personal contracts, referral contracts, and warranty information.
+- **Customer Tracking**: Display referred customers and calculate estimated commission for Agent/Sale users.
+- **News & Media**: Support articles, FAQs, HTML content, YouTube videos, and tutorials.
+- **Profile Management**: Update personal information, bank details, password, support links, and account settings.
+- **Network Handling**: Offline detection, timeout handling, and user-friendly API error messages.
+
+## Technologies Used
+
+- **Mobile App**: Flutter, Dart, Provider.
+- **Data & Storage**: REST API, SharedPreferences.
+- **UI & Responsive**: flutter_screenutil, flutter_svg, shimmer_animation.
+- **Connectivity & Integrations**: connectivity_plus, youtube_player_flutter, Chewie, flutter_html, url_launcher.
+
+## Challenges and Learnings
+
+The main challenge was supporting multiple user roles while keeping the app simple, clear, and secure. The app required careful handling of permissions, navigation, session state, and role-specific data visibility so each user could work within the correct scope.
+
+Another key challenge was building a quotation flow that feels straightforward while still handling complex business logic. The workflow needed to support combo selection, equipment changes, quantity updates, real-time price calculation, and quote confirmation without making the user experience feel heavy.
+
+## Outcome
+
+Solar Max helps sales/admin teams create solar quotations faster, allows customers and agents to track contracts, warranties, referred customers, and product information, and provides a centralized mobile experience for solar product and business management.
